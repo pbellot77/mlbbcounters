@@ -9,30 +9,39 @@ interface AdvertisementProps {
 
 export default function Advertisement({ slot, className = '' }: AdvertisementProps) {
   const adRef = useRef<HTMLModElement>(null);
-  const isLoaded = useRef(false);
+  const pushed = useRef(false);
 
   useEffect(() => {
-    // Only try to load the ad once
-    if (isLoaded.current) return;
+    if (pushed.current) return;
 
-    try {
-      if (typeof window !== 'undefined') {
-        // @ts-ignore
+    const loadAd = () => {
+      try {
+        if (typeof window === 'undefined' || !adRef.current) return;
+
+        // Wait until the element has a real width
+        if (adRef.current.offsetWidth === 0) {
+          setTimeout(loadAd, 300);
+          return;
+        }
+
+        
         (window.adsbygoogle = window.adsbygoogle || []).push({});
-        isLoaded.current = true;
+        pushed.current = true;
+      } catch (err) {
+        console.warn('AdSense error (ignored):', err);
       }
-    } catch (error) {
-      // Silently ignore ad errors so they don't break the page
-      console.warn('AdSense failed to load:', error);
-    }
-  }, []);
+    };
+
+    const timer = setTimeout(loadAd, 200);
+    return () => clearTimeout(timer);
+  }, [slot]);
 
   return (
-    <div className={`ad-container ${className}`}>
+    <div className={`ad-container min-h-[90px] ${className}`}>
       <ins
         ref={adRef}
         className="adsbygoogle"
-        style={{ display: 'block' }}
+        style={{ display: 'block', minHeight: '90px' }}
         data-ad-client="ca-pub-3489095111043969"
         data-ad-slot={slot}
         data-ad-format="auto"

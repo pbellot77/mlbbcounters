@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next"
 
@@ -73,12 +72,11 @@ export default function RootLayout({
         <meta name="google-adsense-account" content="ca-pub-3489095111043969" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="canonical" href={DOMAIN} />
-        <Script 
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3489095111043969"
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
+        <script
+           async
+            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3489095111043969"
+           crossOrigin="anonymous"
+        ></script>
       </head>
       <body className={inter.className}>
         {children}
