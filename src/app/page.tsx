@@ -192,10 +192,21 @@ export default function Home() {
           ) : (
             <>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-                {filteredHeroes.map((hero) => (
-                  <HeroCard key={hero.id} hero={hero} />
-                ))}
-              </div>
+  {filteredHeroes.map((hero, index) => (
+    <>
+      <HeroCard key={hero.id} hero={hero} />
+      {/* In-feed ad after the 12th hero */}
+      {index === 11 && (
+        <div className="col-span-2 sm:col-span-3 md:col-span-4 lg:col-span-6">
+          <Advertisement
+            slot="in-feed-ad-slot"
+            className="my-4"
+          />
+        </div>
+      )}
+    </>
+  ))}
+</div>
 
               <div className="mt-8">
                 <Advertisement

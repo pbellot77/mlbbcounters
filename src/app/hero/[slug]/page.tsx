@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { heroes } from '@/data/heroes';
 import { getCounters } from '@/data/counters';
 import { ArrowLeft } from 'lucide-react';
+import Advertisement from '@/components/Advertisement';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -112,6 +113,12 @@ const lanes = ['EXP', 'Mid', 'Gold', 'Jungle', 'Roam'] as const;
             );
           })}
         </div>
+        <div className="mt-10">
+            <Advertisement
+              slot="hero-page-ad-slot"
+              className="max-w-2xl mx-auto"
+         />
+</div>
       </main>
     </div>
   );
