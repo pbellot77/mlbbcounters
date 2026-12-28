@@ -11,6 +11,7 @@ import Image from 'next/image';
 import Advertisement from '@/components/Advertisement';
 import ScrollToTopButton from '@/components/ScrollToTopButton';
 import { EquipmentModal } from '@/components/equipment/EquipmentModal';
+import { Fragment } from 'react';
 
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -192,20 +193,20 @@ export default function Home() {
           ) : (
             <>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-  {filteredHeroes.map((hero, index) => (
-    <>
-      <HeroCard key={hero.id} hero={hero} />
-      {/* In-feed ad after the 12th hero */}
-      {index === 11 && (
-        <div className="col-span-2 sm:col-span-3 md:col-span-4 lg:col-span-6">
-          <Advertisement
-            slot="in-feed-ad-slot"
-            className="my-4"
-          />
-        </div>
-      )}
-    </>
-  ))}
+ {filteredHeroes.map((hero, index) => (
+  <Fragment key={hero.id}>
+    <HeroCard hero={hero} />
+    {/* In-feed ad after the 12th hero */}
+    {index === 11 && (
+      <div className="col-span-full my-4">
+        <Advertisement
+          slot="in-feed-ad-slot"
+          className="w-full flex justify-center"
+        />
+      </div>
+    )}
+  </Fragment>
+))}
 </div>
 
               <div className="mt-8">

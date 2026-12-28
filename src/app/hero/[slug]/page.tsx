@@ -92,21 +92,21 @@ const lanes = ['EXP', 'Mid', 'Gold', 'Jungle', 'Roam'] as const;
                 ) : (
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
                     {laneCounters.map((counterName) => (
-                      <Link
-                        key={counterName}
-                        href={`/hero/${counterName.toLowerCase().replace(/\s+/g, '-')}`}
-                        className="flex items-center gap-3 bg-[#1E2533] hover:bg-[#353B4B] p-3 rounded-lg transition"
-                      >
-                        <Image
-                          src={getHeroImage(counterName)}
-                          alt={counterName}
-                          width={40}
-                          height={40}
-                          className="rounded object-cover"
-                        />
-                        <span className="text-sm font-medium">{counterName}</span>
-                      </Link>
-                    ))}
+  <Link
+    key={counterName}
+    href={`/hero/${counterName.toLowerCase().replace(/\s+/g, '-')}`}
+    className="flex items-center gap-3 bg-[#1E2533] hover:bg-[#353B4B] p-3 rounded-lg transition"
+  >
+    <Image
+      src={getHeroImage(counterName)}
+      alt={counterName}
+      width={40}
+      height={40}
+      className="rounded object-cover"
+    />
+    <span className="text-sm font-medium">{counterName}</span>
+  </Link>
+))}
                   </div>
                 )}
               </div>

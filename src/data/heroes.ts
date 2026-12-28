@@ -910,6 +910,34 @@ const heroesData: Hero[] = [
     imageUrl: 'https://akmweb.youngjoygame.com/web/svnres/img/mlbb/homepage_2_1_18/100_92bcc9ad2c4c8165a888d34f086a4d28.png',
     role: 'Marksman',
     counters: []
+  },
+    {
+    id: 131,
+    name: 'Sora',
+    imageUrl: 'https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4749a1f7fe99cbedfc5ef23fc1287d6c.png',
+    role: 'Fighter',
+    counters: []
+  },
+  {
+    id: 132,
+    name: 'Marcel',
+    imageUrl: 'https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dd980a8816698f1503cdb76201d17dd0.png',
+    role: 'Support',
+    counters: []
+  },
+  {
+    id: 133,
+    name: 'Hirara',
+    imageUrl: 'https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ec67aa6f87226cceb794b3786d14c902.png',
+    role: 'Assassin',
+    counters: []
+  },
+  {
+    id: 134,
+    name: 'Dori',
+    imageUrl: 'https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3807ff51bbe5c55921c0f926447524f1.png',
+    role: 'Mage',
+    counters: []
   }
 ];
 

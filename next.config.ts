@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'akmweb.youngjoygame.com',
         port: '',
-        pathname: '/web/svnres/img/mlbb/**',
+        pathname: '/**',
       },
       {
         protocol: 'https',
