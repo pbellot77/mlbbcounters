@@ -26,8 +26,15 @@ export default async function HeroPage({ params }: PageProps) {
     notFound();
   }
 
-  const counters = getCounters(hero.name);
-  const lanes = ['EXP', 'Mid', 'Gold', 'Jungle', 'Roam'] as const;
+  const counters = getCounters(hero.name) as {
+  EXP?: string[];
+  Mid?: string[];
+  Gold?: string[];
+  Jungle?: string[];
+  Roam?: string[];
+} | null;
+
+const lanes = ['EXP', 'Mid', 'Gold', 'Jungle', 'Roam'] as const;
 
   // Helper to get image of a counter hero
   const getHeroImage = (name: string) => {
