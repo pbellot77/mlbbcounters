@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 interface AdvertisementProps {
   slot: string;
@@ -8,20 +8,29 @@ interface AdvertisementProps {
 }
 
 export default function Advertisement({ slot, className = '' }: AdvertisementProps) {
+  const adRef = useRef<HTMLModElement>(null);
+  const isLoaded = useRef(false);
+
   useEffect(() => {
+    // Only try to load the ad once
+    if (isLoaded.current) return;
+
     try {
-      if (!window.adsbygoogle) {
-        window.adsbygoogle = [];
+      if (typeof window !== 'undefined') {
+        // @ts-ignore
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+        isLoaded.current = true;
       }
-      window.adsbygoogle.push({});
     } catch (error) {
-      console.error('AdSense error:', error);
+      // Silently ignore ad errors so they don't break the page
+      console.warn('AdSense failed to load:', error);
     }
   }, []);
 
   return (
     <div className={`ad-container ${className}`}>
       <ins
+        ref={adRef}
         className="adsbygoogle"
         style={{ display: 'block' }}
         data-ad-client="ca-pub-3489095111043969"

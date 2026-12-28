@@ -1,16 +1,19 @@
 import { Hero } from '../../types/hero';
 import Image from 'next/image';
+import Link from 'next/link';
 
 interface HeroCardProps {
   hero: Hero;
-  onClick?: (hero: Hero) => void;
 }
 
-export function HeroCard({ hero, onClick }: HeroCardProps) {
+export function HeroCard({ hero }: HeroCardProps) {
+  // Create a URL-friendly slug from the hero name
+  const slug = hero.name.toLowerCase().replace(/\s+/g, '-');
+
   return (
-    <div
-      onClick={() => onClick?.(hero)}
-      className="bg-[#252B3B] rounded-lg overflow-hidden hover:shadow-lg hover:shadow-blue-500/10 transition-all cursor-pointer group"
+    <Link
+      href={`/hero/${slug}`}
+      className="bg-[#252B3B] rounded-lg overflow-hidden hover:shadow-lg hover:shadow-blue-500/10 transition-all cursor-pointer group block"
     >
       <div className="relative overflow-hidden aspect-square">
         <Image
@@ -30,6 +33,6 @@ export function HeroCard({ hero, onClick }: HeroCardProps) {
           </span>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }
